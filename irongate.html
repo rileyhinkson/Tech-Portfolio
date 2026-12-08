@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project IronGate — Homelab Case Study · Riley Hinkson</title>
+  <meta name="description" content="Project IronGate: Riley Hinkson's rack-mounted homelab with OPNsense, Cisco VLANs, TrueNAS ZFS storage, Proxmox virtualization, and a layered backup strategy.">
+  <meta name="author" content="Riley Hinkson">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Project IronGate — Homelab Case Study">
+  <meta property="og:description" content="A homelab run like a small production environment: segmented network, ZFS storage, virtualization, and real documentation.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Riley Hinkson, home">
+      <span class="brand-mark">RH</span>
+      <span>Riley Hinkson</span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#projects" aria-current="page">Projects</a></li>
+      <li><a href="index.html#certifications">Certifications</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ================= INTRO ================= -->
+  <section class="page-hero">
+    <div class="container">
+      <a class="back-link" href="index.html#projects">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        All projects
+      </a>
+      <p class="eyebrow">Case study · Homelab</p>
+      <h1>Project IronGate</h1>
+      <p class="lead">
+        A homelab I run like a small production environment. It has a segmented network,
+        tiered ZFS storage, virtualized services, layered backups, and a written master
+        plan that gets revised as the lab changes.
+      </p>
+
+      <div class="stat-row">
+        <div class="stat"><b>13</b><span>named nodes in the fleet plan</span></div>
+        <div class="stat"><b>5</b><span>ZFS storage pools</span></div>
+        <div class="stat"><b>Rev 3.2</b><span>master plan</span></div>
+        <div class="stat"><b>UPS</b><span>battery-backed rack</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GOALS ================= -->
+  <section>
+    <div class="container prose reveal">
+      <p class="eyebrow">Why</p>
+      <h2>The goal</h2>
+      <p>
+        I wanted real practice with the systems I'd find in a server room, and to treat
+        that practice like a job. Every change gets planned, documented, and tested.
+        IronGate also hosts real services that my family and I use every day, so when
+        something breaks, it matters.
+      </p>
+      <ul>
+        <li><strong>Learn enterprise patterns:</strong> network segmentation, a dedicated firewall, separate storage and compute.</li>
+        <li><strong>Run it like production:</strong> UPS power, monitoring, backups, and a written plan.</li>
+        <li><strong>Grow on purpose:</strong> a standing rule that if it doesn't fit in the rack, it doesn't stay.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= ARCHITECTURE ================= -->
+  <section>
+    <div class="container reveal">
+      <div class="prose">
+        <p class="eyebrow">Architecture</p>
+        <h2>How it fits together</h2>
+        <p>
+          Storage and services run on separate machines, so I can rebuild or upgrade one
+          without taking down the other. All traffic passes through a dedicated OPNsense
+          firewall, and the Cisco switch keeps each group of devices on its own VLAN.
+        </p>
+      </div>
+
+<div class="diagram" role="img" aria-label="Network diagram: internet to OPNsense firewall to Cisco switch, which connects VLANs for management, servers, storage, trusted clients, and wireless. Tailscale provides remote access.">  Internet ── ISP modem
+                 │
+          ┌──────┴───────┐
+          │   OPNsense   │  firewall · DNS filtering · Wake-on-LAN
+          │  (Wyse 5070) │  Tailscale for secure remote access
+          └──────┬───────┘
+                 │ 802.1Q trunk
+       ┌─────────┴────────────┐
+       │ Cisco Catalyst 2960X │  managed switching · VLAN segmentation
+       └─┬──────┬──────┬────┬─┘
+         │      │      │    │
+     Mgmt   Servers Storage  Clients / Wi-Fi
+              │      │
+        Proxmox VE  TrueNAS (ZFS)
+        LXC · VMs   SMB shares · app data</div>
+
+      <div class="table-wrap" style="margin-top: 2rem;">
+        <table class="fleet">
+          <thead>
+            <tr><th>Node</th><th>Hardware</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Kilo · "Gate"</td><td>Dell Wyse 5070</td><td>OPNsense firewall and router</td></tr>
+            <tr><td>Lima</td><td>Dell Wyse 5070</td><td>Standby router; DIY Wi-Fi access point build</td></tr>
+            <tr><td>Switch</td><td>Cisco Catalyst 2960X</td><td>Managed core switch, VLAN trunking</td></tr>
+            <tr><td>Charlie</td><td>Lenovo ThinkStation P700 (Xeon)</td><td>TrueNAS storage server</td></tr>
+            <tr><td>Delta</td><td>Minisforum UM690 (Ryzen 9)</td><td>Proxmox VE node for containers and VMs</td></tr>
+            <tr><td>Echo</td><td>Custom 3U rack server (Ryzen 5, GPU)</td><td>Always-on compute and local AI</td></tr>
+            <tr><td>Alpha</td><td>Ryzen 9 workstation</td><td>Main Fedora workstation, remote-accessible</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STORAGE ================= -->
+  <section>
+    <div class="container reveal">
+      <div class="prose">
+        <p class="eyebrow">Storage</p>
+        <h2>Tiered ZFS pools and layered backups</h2>
+        <p>
+          Each pool is named after a planet and has one job, so each one can use the
+          speed, redundancy, and encryption that fits that job.
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-top: 1.5rem;">
+        <article class="card">
+          <div class="card-head"><h3>Mercury</h3><span class="badge badge-muted">SSD · RAIDZ1</span></div>
+          <p>An encrypted SSD pool for sensitive data.</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>Venus</h3><span class="badge badge-muted">HDD · RAIDZ1</span></div>
+          <p>Main data pool, including the media library behind Jellyfin.</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>Mars</h3><span class="badge badge-muted">6 × 1 TB</span></div>
+          <p>A pool laid out for speed, used for VM and app storage over SMB.</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><h3>Terra</h3><span class="badge badge-muted">HDD</span></div>
+          <p>An on-site backup target that lives in the media-ingest server.</p>
+        </article>
+      </div>
+
+      <div class="callout prose">
+        <p><strong>Backup strategy:</strong> service containers are backed up to the NAS.
+          A 5 TB drive named <em>Jupiter</em> is kept off-site as a cold, air-gapped copy.
+          A second drive (<em>Ganymede</em>) is planned so the two can rotate, and a small
+          always-on off-site node will sync important documents over Tailscale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OPERATIONS ================= -->
+  <section>
+    <div class="container prose reveal">
+      <p class="eyebrow">Operations</p>
+      <h2>Running it day to day</h2>
+      <ul>
+        <li><strong>Services:</strong> Jellyfin for media, Immich for photo backup, and Grafana for monitoring, running as Proxmox containers. Family and friends stream from Jellyfin.</li>
+        <li><strong>DNS filtering:</strong> ads, trackers, and scam domains are blocked by blocklists built into the firewall's Unbound resolver, so there's no separate Pi-hole to maintain.</li>
+        <li><strong>Remote access:</strong> I reach the lab over Tailscale. The firewall can wake my workstation with Wake-on-LAN, and I unlock its encrypted disk remotely.</li>
+        <li><strong>Physical layer:</strong> patch panels with keystone jacks, a front I/O panel for keyboard, mouse, and HDMI testing, and a CyberPower UPS behind the rack.</li>
+        <li><strong>Hardware standards:</strong> DDR4 minimum for new systems, x86-64 only for production, and planned purchases instead of piles of salvaged machines.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= FIELD NOTES ================= -->
+  <section>
+    <div class="container reveal">
+      <div class="prose">
+        <p class="eyebrow">Field notes</p>
+        <h2>Problems I've solved</h2>
+        <p>The lab is useful because things break. Here are a few problems and how I fixed them.</p>
+      </div>
+
+      <div class="grid-2" style="margin-top: 1.5rem;">
+        <article class="card">
+          <h3>Firewall link flapping after an upgrade</h3>
+          <p>After I brought OPNsense up to date (it was 87 packages behind), the LAN port
+            that carries every VLAN kept dropping. I traced the problem to the Realtek NIC
+            driver plugin. A forced reinstall of the plugin and a reboot fixed it, and I
+            then ran a streaming test on Wi-Fi to confirm the connection was stable.</p>
+          <ul class="tags"><li class="tag">OPNsense</li><li class="tag">Drivers</li><li class="tag">Troubleshooting</li></ul>
+        </article>
+        <article class="card">
+          <h3>DHCP port conflict on Proxmox</h3>
+          <p>A container's DHCP service wouldn't start. I found that Kea and Dnsmasq were
+            both trying to use the same port on the Proxmox node, and I fixed it so only
+            one service owns DHCP.</p>
+          <ul class="tags"><li class="tag">Proxmox</li><li class="tag">LXC</li><li class="tag">DHCP</li></ul>
+        </article>
+        <article class="card">
+          <h3>Bringing up the switch from scratch</h3>
+          <p>I configured the Cisco 2960X over a console cable, built the VLAN trunk to
+            the firewall, and moved each machine onto its VLAN during a planned network
+            cutover.</p>
+          <ul class="tags"><li class="tag">Cisco IOS</li><li class="tag">VLANs</li><li class="tag">Cutover</li></ul>
+        </article>
+        <article class="card">
+          <h3>Simplifying the VLAN design</h3>
+          <p>As the lab grew, the switch's real port layout drifted from the original plan.
+            I'm reworking it. One change is dropping the quarantine VLAN and physically
+            air-gapping risky systems instead, which is simpler and safer.</p>
+          <ul class="tags"><li class="tag">Network design</li><li class="tag">Security</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEXT ================= -->
+  <section>
+    <div class="container prose reveal">
+      <p class="eyebrow">Roadmap</p>
+      <h2>What's next</h2>
+      <ul>
+        <li>Move the NAS to a rackmount build with ECC memory and hot-swap bays.</li>
+        <li>Build an isolated Windows Server / Active Directory lab.</li>
+        <li>Set up an always-on off-site backup node over Tailscale.</li>
+        <li>Finish the VLAN rework and a DIY Wi-Fi access point.</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="index.html#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="index.html#projects">Back to projects</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© <span id="year">2026</span> Riley Hinkson · Pittsburgh, PA</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="mailto:rileyhinkson@gmail.com">Email</a>
+      <a href="https://github.com/rileyhinkson" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.credly.com/badges/1be2a90d-982c-4244-9e49-1d41890a3b37" target="_blank" rel="noopener">Credly</a>
+      <a href="resume.html">Resume</a>
+      <a href="index.html">Home</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
