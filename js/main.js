@@ -3,29 +3,40 @@
 
 document.documentElement.classList.remove('no-js');
 
-// Mobile menu toggle
+// ---------- Mobile menu ----------
 const toggle = document.querySelector('.nav-toggle');
 const links = document.querySelector('.nav-links');
 
 if (toggle && links) {
-  toggle.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
+  const setMenu = (open) => {
+    links.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
-  });
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  const isOpen = () => links.classList.contains('open');
 
-  // Close the menu after tapping a link
-  links.querySelectorAll('a').forEach((a) =>
-    a.addEventListener('click', () => {
-      links.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-    })
-  );
+  toggle.addEventListener('click', () => setMenu(!isOpen()));
+
+  // Close after tapping a link, tapping outside the menu, or pressing Escape
+  links.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (isOpen() && !e.target.closest('.site-header')) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
 }
 
-// Fade sections in as they scroll into view
+// ---------- Fade sections in as they scroll into view ----------
 const revealEls = document.querySelectorAll('.reveal');
 
 if ('IntersectionObserver' in window) {
+  // No size threshold: tall blocks on a phone still reveal as soon as they enter the screen.
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -35,13 +46,13 @@ if ('IntersectionObserver' in window) {
         }
       });
     },
-    { threshold: 0.12 }
+    { rootMargin: '0px 0px -8% 0px' }
   );
   revealEls.forEach((el) => io.observe(el));
 } else {
   revealEls.forEach((el) => el.classList.add('visible'));
 }
 
-// Keep the footer year current
+// ---------- Keep the footer year current ----------
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
