@@ -3,6 +3,41 @@
 
 document.documentElement.classList.remove('no-js');
 
+// ---------- Light / dark theme ----------
+// js/theme.js picks the starting theme in <head>. This handles the header button.
+const root = document.documentElement;
+const themeBtn = document.querySelector('.theme-toggle');
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const THEME_BAR = { dark: '#0a0a0a', light: '#f6f3ee' };   // matches --bg in style.css
+
+const applyTheme = (theme) => {
+  root.setAttribute('data-theme', theme);
+  if (themeMeta) themeMeta.setAttribute('content', THEME_BAR[theme]);
+  if (themeBtn) {
+    themeBtn.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+  }
+};
+const savedTheme = () => {
+  try { return localStorage.getItem('theme'); } catch (e) { return null; }
+};
+
+applyTheme(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+}
+
+// Follow the device setting live, unless the visitor picked a theme themselves
+if (window.matchMedia) {
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    if (!savedTheme()) applyTheme(e.matches ? 'light' : 'dark');
+  });
+}
+
 // ---------- Mobile menu ----------
 const toggle = document.querySelector('.nav-toggle');
 const links = document.querySelector('.nav-links');
