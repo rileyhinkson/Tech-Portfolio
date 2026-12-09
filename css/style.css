@@ -466,6 +466,8 @@ section { padding: var(--section) 0; }
 .card-photos-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card-photos-1 { grid-template-columns: 1fr; background: #000; }
 .card-photos-1 img { aspect-ratio: auto; object-fit: contain; }
+/* In a 3-column grid, a single photo is cropped to the same height as a two-photo strip */
+.grid-3 .card-photos-1 img { aspect-ratio: 2 / 1; object-fit: cover; }
 .card-note { margin: 0.75rem 0 0; font-size: 0.85rem !important; font-style: italic; }
 
 /* ---------- Contact ---------- */
