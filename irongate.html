@@ -13,8 +13,8 @@
   <meta property="og:description" content="A homelab run like a small production environment: segmented network, ZFS storage, virtualization, and real documentation.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="js/theme.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=9">
+  <script src="js/theme.js?v=9"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -69,6 +69,29 @@
     </div>
   </section>
 
+  <!-- ================= PHOTOS ================= -->
+  <section class="rack-photos-section">
+    <div class="container reveal">
+      <div class="rack-photos">
+        <figure>
+          <img src="images/rack-full.jpg" width="493" height="921" loading="lazy"
+            alt="The full IronGate rack with a monitor and keyboard on top and network and server gear inside.">
+          <figcaption>The rack, with the admin monitor and keyboard on top.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/rack-closeup.jpg" width="1637" height="921" loading="lazy"
+            alt="Cat6A patch panel above the Cisco Catalyst 2960X, short patch cables between them, and a front I/O panel with HDMI and USB keystones below.">
+          <figcaption>Patch panel, Cisco 2960X, and the front I/O panel for keyboard, mouse, and HDMI testing.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/custom-pc.jpg" width="518" height="921" loading="lazy"
+            alt="A custom-built water-cooled PC with two graphics cards, sitting on top of the rack.">
+          <figcaption>A water-cooled PC I custom built, with two GPUs.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= GOALS ================= -->
   <section>
     <div class="container prose reveal">
@@ -91,6 +114,7 @@
   <!-- ================= ARCHITECTURE ================= -->
   <section class="band">
     <div class="container reveal">
+      <div class="with-photo">
       <div class="prose">
         <p class="eyebrow">Architecture</p>
         <h2>How it fits together</h2>
@@ -99,6 +123,12 @@
           without taking down the other. All traffic passes through a dedicated OPNsense
           firewall, and the Cisco switch keeps each group of devices on its own VLAN.
         </p>
+      </div>
+      <figure class="photo photo-tall">
+        <img src="images/proxmox-server.jpg" width="518" height="921" loading="lazy"
+          alt="Inside a desktop server: a large tower air cooler, four memory sticks, two graphics cards, and a Corsair RM750 power supply.">
+        <figcaption>One of the first desktop servers I built for Proxmox.</figcaption>
+      </figure>
       </div>
 
 <div class="diagram" role="img" aria-label="Network diagram: internet to OPNsense firewall to Cisco switch, which connects VLANs for management, servers, storage, trusted clients, and wireless. Tailscale provides remote access.">  Internet ── ISP modem
@@ -188,6 +218,11 @@
         <li><strong>Physical layer:</strong> patch panels with keystone jacks, a front I/O panel for keyboard, mouse, and HDMI testing, and a CyberPower UPS behind the rack.</li>
         <li><strong>Hardware standards:</strong> DDR4 minimum for new systems, x86-64 only for production, and planned purchases instead of piles of salvaged machines.</li>
       </ul>
+      <figure class="photo">
+        <img src="images/patch-panel.jpg" width="1637" height="921" loading="lazy"
+          alt="Close-up of the Cisco Catalyst 2960X between two patch panels, with short black patch cables running from the switch ports up and down to the panels.">
+        <figcaption>Learning to do patching and cable management properly: short patch runs from the Cisco 2960X to the panels above and below it.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -268,6 +303,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=4"></script>
+<script src="js/main.js?v=9"></script>
 </body>
 </html>
