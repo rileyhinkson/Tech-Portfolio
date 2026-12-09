@@ -387,7 +387,7 @@ section { padding: var(--section) 0; }
 
 /* Rack photos on the case study. Column widths match the photos' shapes so both end level. */
 .rack-photos-section { padding-bottom: 0; }
-.rack-photos { display: grid; grid-template-columns: 0.535fr 1.777fr 0.562fr; gap: var(--gap); }
+.rack-photos { display: grid; grid-template-columns: 0.562fr 1.777fr 0.562fr; gap: var(--gap); }
 .rack-photos figure { margin: 0; }
 .rack-photos img { width: 100%; height: auto; border: 1px solid var(--border); border-bottom: 5px solid var(--accent); }
 .rack-photos figcaption, .photo figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.6rem; }
@@ -396,6 +396,7 @@ section { padding: var(--section) 0; }
 /* Text with a tall photo beside it; the photo drops below the text on narrow screens */
 .with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 2.5rem; align-items: start; }
 .with-photo .photo-tall { margin: 0; }
+.with-photo + .grid-2 { margin-top: 1.5rem; }
 @media (max-width: 860px) {
   .with-photo { grid-template-columns: 1fr; gap: 0; }
   .with-photo .photo-tall { max-width: 260px; margin-top: 0.5rem; }
@@ -455,13 +456,14 @@ section { padding: var(--section) 0; }
 .service-list { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--text-muted); font-size: 0.93rem; }
 .service-list li { margin-bottom: 0.25rem; }
 
-/* A photo that fills the top of a card, edge to edge */
-.card-photo {
-  display: block; width: calc(100% + 3rem); max-width: none; height: auto;
-  margin: -1.5rem -1.5rem 1.25rem;
-  aspect-ratio: 16 / 10; object-fit: cover;
+/* A row of square photos across the top of a card */
+.card-photos {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
+  margin: -1.5rem -1.5rem 1.25rem; background: var(--accent);
   border-bottom: 5px solid var(--accent);
 }
+.card-photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.card-photos-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card-note { margin: 0.75rem 0 0; font-size: 0.85rem !important; font-style: italic; }
 
 /* ---------- Contact ---------- */
@@ -610,7 +612,7 @@ table.fleet td:first-child { font-weight: 600; white-space: nowrap; color: var(-
   :root, :root[data-theme="light"] { --accent-text: #b83a00; --accent-text-strong: #b83a00; --hard-shadow: transparent; --stripe: transparent; }
   h1 { font-size: 24pt; }
   .avatar { box-shadow: none; }
-  .feature-photo, .rack-photos-section, .photo, .card-photo { display: none; }
+  .feature-photo, .rack-photos-section, .photo, .card-photos { display: none; }
   .resume { display: block; padding: 0; }
   .card { border: none; padding: 0; }
   .job, .card { break-inside: avoid; }
