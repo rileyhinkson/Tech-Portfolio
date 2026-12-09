@@ -4,7 +4,7 @@
 
    Layout rules used everywhere:
    - Two breakpoints only: 860px (columns stack) and 600px (phone).
-   - Spacing, slants and offsets scale with the screen via clamp().
+   - Spacing and offsets scale with the screen via clamp().
    - Colors come from the variables below. Dark is the default theme;
      the light theme overrides the same variables further down.
    ========================================================== */
@@ -40,7 +40,6 @@
   --gutter: 1.25rem;
   --header: 64px;
   --section: clamp(3.25rem, 8vw, 5.5rem);   /* vertical padding of a section */
-  --slant: clamp(18px, 4vw, 48px);          /* height of diagonal band edges */
   --cut: 12px;                              /* cut corner on buttons */
   --offset: clamp(6px, 1.4vw, 12px);        /* hard offset shadows */
   --gap: 1.25rem;                           /* gap between cards */
@@ -226,16 +225,11 @@ section { padding: var(--section) 0; }
 .section-head { max-width: 640px; margin-bottom: 2.25rem; }
 .section-head p:last-child { color: var(--text-muted); font-size: 1.05rem; margin: 0; }
 
-/* A band is a section on a lighter panel with diagonal top and bottom edges */
-.band { position: relative; isolation: isolate; padding: calc(var(--section) + var(--slant)) 0; }
-.band::before, .band::after { content: ""; position: absolute; inset: 0; z-index: -1; }
-.band::before {
-  background: var(--band);
-  clip-path: polygon(0 var(--slant), 100% 0, 100% calc(100% - var(--slant)), 0 100%);
-}
-.band::after {   /* orange strip along the top-right edge */
-  background: var(--accent);
-  clip-path: polygon(72% calc(var(--slant) * 0.28), 100% 0, 100% 5px, 72% calc(var(--slant) * 0.28 + 5px));
+/* A band is a section on a lighter panel, with straight, level top and bottom edges */
+.band { position: relative; background: var(--band); }
+.band::before {   /* level orange bar on the right end of the top edge */
+  content: ""; position: absolute; top: 0; right: 0;
+  width: min(28%, 360px); height: 5px; background: var(--accent);
 }
 
 /* ---------- Page tops (home hero and inner-page hero) ---------- */
@@ -291,10 +285,9 @@ section { padding: var(--section) 0; }
 }
 
 @media (max-width: 860px) {
-  .hero { padding-bottom: calc(clamp(3rem, 8vw, 4rem) + 56px); }
-  .hero::after {   /* slab becomes an angled band along the bottom */
-    top: auto; width: 100%; height: 56px;
-    clip-path: polygon(0 75%, 100% 0, 100% 100%, 0 100%);
+  .hero { padding-bottom: calc(clamp(3rem, 8vw, 4rem) + 10px); }
+  .hero::after {   /* slab becomes a level orange bar along the bottom */
+    top: auto; width: 100%; height: 10px; clip-path: none;
   }
   .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .hero-card { box-shadow: none; }
@@ -575,7 +568,8 @@ table.fleet td:first-child { font-weight: 600; white-space: nowrap; color: var(-
   body { background: #fff; font-size: 11pt; }
   .site-header, .site-footer, .no-print, .skip-link { display: none !important; }
   .hero, .page-hero { background: none; border: none; padding: 0 0 1rem; }
-  .hero::after, .band::before, .band::after, .card::after, h2::after { display: none !important; }
+  .hero::after, .band::before, .card::after, h2::after { display: none !important; }
+  .band { background: none; }
   :root, :root[data-theme="light"] { --accent-text: #b83a00; --accent-text-strong: #b83a00; --hard-shadow: transparent; --stripe: transparent; }
   h1 { font-size: 24pt; }
   .avatar { box-shadow: none; }

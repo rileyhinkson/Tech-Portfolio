@@ -28,10 +28,10 @@ Plain HTML, CSS and a little JavaScript, hosted on GitHub Pages. No build step.
   orange used for links and small text.
 - **Themes:** the site follows the visitor's device setting, and the sun/moon button in the
   header switches and remembers their choice. `js/theme.js` sets the theme before the page paints.
-- **Give a section the slanted panel background:** add `class="band"` to its `<section>`.
-  Alternate banded and plain sections so the diagonals don't stack.
-- **After editing `css/style.css` or the `js/` files:** bump the `?v=3` number on the
-  stylesheet and script lines in all three HTML pages (for example to `?v=4`). Browsers keep
+- **Give a section the tinted panel background:** add `class="band"` to its `<section>`.
+  Alternate banded and plain sections so the panels don't run together.
+- **After editing `css/style.css` or the `js/` files:** bump the `?v=4` number on the
+  stylesheet and script lines in all three HTML pages (for example to `?v=5`). Browsers keep
   old copies of those files, and the new number makes them fetch the fresh ones.
 - **Change the profile photo:** replace `images/riley.jpg` with a new square image
   that has the same file name.
