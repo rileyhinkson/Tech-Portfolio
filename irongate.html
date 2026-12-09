@@ -13,8 +13,8 @@
   <meta property="og:description" content="A homelab run like a small production environment: segmented network, ZFS storage, virtualization, and real documentation.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=16">
-  <script src="js/theme.js?v=16"></script>
+  <link rel="stylesheet" href="css/style.css?v=17">
+  <script src="js/theme.js?v=17"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -94,7 +94,9 @@
 
   <!-- ================= GOALS ================= -->
   <section>
-    <div class="container prose reveal">
+    <div class="container reveal">
+      <div class="with-photo">
+      <div class="prose">
       <p class="eyebrow">Why</p>
       <h2>The goal</h2>
       <p>
@@ -108,6 +110,13 @@
         <li><strong>Run it like production:</strong> UPS power, monitoring, backups, and a written plan.</li>
         <li><strong>Grow on purpose:</strong> a standing rule that if it doesn't fit in the rack, it doesn't stay.</li>
       </ul>
+      </div>
+      <figure class="photo photo-tall">
+        <img src="images/rack-origin.jpg" width="518" height="921" loading="lazy"
+          alt="An early version of the lab: a patch panel, a Cisco switch, and two tower PCs on a Kenwood audio shelf, with a glass-sided PC on top.">
+        <figcaption>Where it started: the first version of the lab, built on a Kenwood audio shelf.</figcaption>
+      </figure>
+      </div>
     </div>
   </section>
 
@@ -226,6 +235,15 @@
         <li><strong>Hardware standards:</strong> DDR4 minimum for new systems, x86-64 only for production, and planned purchases instead of piles of salvaged machines.</li>
       </ul>
       <figure class="photo">
+        <div class="photo-pair">
+          <img src="images/cabling-before.jpg" width="518" height="921" loading="lazy"
+            alt="Before cable management: a switch on the Kenwood shelf with loose cables hanging across it and the PCs below.">
+          <img src="images/cabling-after.jpg" width="518" height="921" loading="lazy"
+            alt="After cable management: the same shelf with a patch panel and short, evenly looped patch cables into the switch.">
+        </div>
+        <figcaption>Before and after cable management, back when the lab was still on the Kenwood shelf.</figcaption>
+      </figure>
+      <figure class="photo">
         <img src="images/patch-panel.jpg" width="1637" height="921" loading="lazy"
           alt="Close-up of the Cisco Catalyst 2960X between two patch panels, with short black patch cables running from the switch ports up and down to the panels.">
         <figcaption>Learning to do patching and cable management properly: short patch runs from the Cisco 2960X to the panels above and below it.</figcaption>
@@ -310,6 +328,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=16"></script>
+<script src="js/main.js?v=17"></script>
 </body>
 </html>

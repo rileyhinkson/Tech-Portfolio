@@ -402,6 +402,7 @@ section { padding: var(--section) 0; }
   .with-photo .photo-tall { max-width: 260px; margin-top: 0.5rem; }
 }
 .photo img { width: 100%; height: auto; border: 1px solid var(--border); border-bottom: 5px solid var(--accent); }
+.photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); max-width: 560px; }
 @media (max-width: 600px) {
   .rack-photos { grid-template-columns: 1fr; }
   .rack-photos figure:not(:nth-child(2)) img { max-width: 260px; }
