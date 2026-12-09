@@ -464,6 +464,8 @@ section { padding: var(--section) 0; }
 }
 .card-photos img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .card-photos-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card-photos-1 { grid-template-columns: 1fr; background: #000; }
+.card-photos-1 img { aspect-ratio: auto; object-fit: contain; }
 .card-note { margin: 0.75rem 0 0; font-size: 0.85rem !important; font-style: italic; }
 
 /* ---------- Contact ---------- */
