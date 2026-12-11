@@ -54,8 +54,8 @@ the footer has to be made in all eight HTML files.
   holds the color scales; the next two map them onto the dark theme and the light theme.
 - **Give a section the tinted panel background:** add `class="band"` to its `<section>`.
   Alternate banded and plain sections so the panels don't run together.
-- **After editing `css/style.css` or the `js/` files:** bump the `?v=19` number on the
-  stylesheet and script lines in all eight HTML pages (for example to `?v=20`). Browsers keep
+- **After editing `css/style.css` or the `js/` files:** bump the `?v=20` number on the
+  stylesheet and script lines in all eight HTML pages (for example to `?v=21`). Browsers keep
   old copies of those files, and the new number makes them fetch the fresh ones.
 - **Change the profile photo:** replace `images/riley.jpg` with a new square image
   that has the same file name.

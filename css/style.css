@@ -377,6 +377,8 @@ section { padding: var(--section) 0; }
 }
 .frame { border: 1px solid var(--border); }
 .frame img, .card-photos img { width: 100%; height: 100%; object-fit: cover; }
+/* Tall phone photos lose their top and bottom in the frame; this keeps the top in view (labels, monitors) */
+.frame img.focus-top { object-position: 50% 15%; }
 
 /* Photo frame across the top of a card */
 .card-photos { margin: -1.5rem -1.5rem 1.25rem; border-bottom: 1px solid var(--border); }
