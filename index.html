@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#ffffff">
   <title>Riley Hinkson — IT Field Service Technician</title>
   <meta name="description" content="Riley Hinkson is a CompTIA A+ certified IT field service technician in Pittsburgh, PA, specializing in hardware repair, Linux, virtualization, and network infrastructure.">
   <meta name="author" content="Riley Hinkson">
@@ -14,8 +14,11 @@
   <meta property="og:description" content="Dell-authorized hardware specialist in Pittsburgh, PA. Field service by day, a rack-mounted homelab by night.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=17">
-  <script src="js/theme.js?v=17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=18">
+  <script src="js/theme.js?v=18"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -23,7 +26,7 @@
 <!-- ================= HEADER ================= -->
 <header class="site-header">
   <nav class="nav container" aria-label="Main">
-    <a class="brand" href="#top" aria-label="Riley Hinkson, home">
+    <a class="brand" href="index.html" aria-label="Riley Hinkson, home" aria-current="page">
       <span class="brand-mark">RH</span>
       <span>Riley Hinkson</span>
     </a>
@@ -35,12 +38,13 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#services">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="irongate.html">Case Study</a></li>
+      <li><a href="certifications.html">Certifications</a></li>
+      <li><a href="services.html">Services</a></li>
       <li><a href="resume.html">Resume</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -48,10 +52,10 @@
 <main id="main">
 
   <!-- ================= HERO ================= -->
-  <section class="hero" id="top">
-    <div class="container hero-grid">
+  <section class="hero">
+    <div class="container split">
       <div>
-        <p class="eyebrow">IT Field Service Technician · Dell-Authorized · Pittsburgh, PA</p>
+        <p class="eyebrow">IT Field Service Technician · Pittsburgh, PA</p>
         <h1>Riley Hinkson</h1>
         <p class="hero-role">Hardware specialist. Linux &amp; infrastructure builder.</p>
         <p class="lead">
@@ -60,20 +64,16 @@
           sharpening my skills in servers, storage, and networking.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">View my work</a>
-          <a class="btn btn-ghost" href="resume.html">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
-            Resume
-          </a>
-          <a class="btn btn-ghost" href="mailto:rileyhinkson@gmail.com">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            Email me
-          </a>
+          <a class="btn btn-primary" href="irongate.html">View my work</a>
+          <a class="btn btn-ghost" href="resume.html">Resume</a>
         </div>
       </div>
 
       <aside class="hero-card" aria-label="Quick facts">
-        <img class="avatar" src="images/riley.jpg" alt="Riley Hinkson" width="120" height="120">
+        <div class="hero-card-head">
+          <img class="avatar" src="images/riley.jpg" alt="Riley Hinkson" width="120" height="120">
+          <p><strong>Riley Hinkson</strong>IT Field Service Technician</p>
+        </div>
         <ul class="fact-list">
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
@@ -95,445 +95,40 @@
     </div>
   </section>
 
-  <!-- ================= ABOUT ================= -->
-  <section id="about">
-    <div class="container about-grid">
-      <div class="reveal">
-        <p class="eyebrow">About</p>
-        <h2>From the fire line to the server rack</h2>
-        <p>
-          Before IT, I spent five years in safety-critical field work. I served two years
-          in the California Conservation Corps, worked a prescribed-burn crew in Lake Tahoe,
-          fought wildland fire, and worked the ramp at Pittsburgh International Airport.
-          That work taught me to work independently, follow procedure exactly, and
-          explain things clearly to people who aren't technical.
-        </p>
-        <p>
-          In Pittsburgh I moved into IT. I started with remote support, then worked the
-          bench at a repair shop, and built an enterprise-style homelab on my own time.
-          Today I'm a <strong>Dell-authorized IT Field Service Technician with
-          Getronics</strong>, doing on-site warranty repairs at client businesses across
-          the Pittsburgh area.
-        </p>
-        <p>
-          I hold the <strong>CompTIA A+</strong> and Dell Service Provider authorizations,
-          and I'm studying for Network+. I'm looking for
-          <strong>field service, deskside support, or data center technician</strong> roles.
-        </p>
-
-        <div class="skill-groups">
-          <div class="skill-group">
-            <h4>Hardware</h4>
-            <ul class="tags">
-              <li class="tag">Dell laptops &amp; desktops</li>
-              <li class="tag">Precision rack workstations</li>
-              <li class="tag">Motherboard &amp; battery swaps</li>
-              <li class="tag">ESD-safe handling</li>
-              <li class="tag">Structured cabling</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h4>Systems</h4>
-            <ul class="tags">
-              <li class="tag">Windows</li>
-              <li class="tag">Linux (Fedora)</li>
-              <li class="tag">TrueNAS SCALE</li>
-              <li class="tag">RAID / ZFS</li>
-              <li class="tag">SMART monitoring</li>
-              <li class="tag">Proxmox VE</li>
-            </ul>
-          </div>
-          <div class="skill-group">
-            <h4>Networking</h4>
-            <ul class="tags">
-              <li class="tag">VLAN design</li>
-              <li class="tag">Inter-VLAN routing</li>
-              <li class="tag">Managed switches</li>
-              <li class="tag">Firewall / gateway</li>
-              <li class="tag">Segmentation</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal">
-        <p class="eyebrow">Experience</p>
-        <ol class="timeline">
-          <li class="current">
-            <span class="when">Jul 2026 – Present</span>
-            <h3>IT Field Service Technician</h3>
-            <div class="org">Getronics · Dell contract · Pittsburgh, PA</div>
-            <p>On-site warranty repairs on Dell laptops and desktops at client businesses.
-              I work my own daily queue of calls, from parts pickup to verified fix.</p>
-          </li>
-          <li>
-            <span class="when">Apr 2025 – Oct 2025</span>
-            <h3>Repair Technician Assistant</h3>
-            <div class="org">Afford a PC · Pittsburgh, PA</div>
-            <p>Diagnosed and repaired desktops and laptops in a customer-facing shop.
-              Built a TrueNAS storage server and helped with switch installs and cabling
-              for small businesses.</p>
-          </li>
-          <li>
-            <span class="when">Aug 2024 – Feb 2025</span>
-            <h3>IT Consultant</h3>
-            <div class="org">Belle Capital · Remote</div>
-            <p>Remote technical support, secure credential management, and malware
-              cleanup, documented clearly for non-technical clients.</p>
-          </li>
-          <li>
-            <span class="when">2020 – 2025</span>
-            <h3>Field Operations</h3>
-            <div class="org">Wildland fire · conservation · airport ramp · stormwater</div>
-            <p>Five years of crew-based, safety-critical work, including the California
-              Conservation Corps, prescribed burns in Lake Tahoe, and FAA/TSA-regulated
-              airport ground operations.</p>
-          </li>
-        </ol>
-        <a class="card-link" href="resume.html">See the full resume
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PROJECTS ================= -->
-  <section class="band" id="projects">
+  <!-- ================= WHERE TO GO NEXT ================= -->
+  <section>
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Projects</p>
-        <h2>What I build</h2>
-        <p>Hands-on infrastructure work I design, break, fix, and document on my own time.</p>
-      </div>
-
-      <article class="card feature reveal">
-        <img class="feature-photo" src="images/rack-closeup.jpg" width="1637" height="921" loading="lazy"
-          alt="Inside the IronGate rack: a Cat6A patch panel above the Cisco Catalyst 2960X switch, short patch cables between them, and a front I/O panel with HDMI and USB ports below.">
-        <div class="feature-body">
-          <div class="card-head">
-            <h3>Project IronGate</h3>
-            <span class="badge badge-ok">Running</span>
-          </div>
-          <p>
-            A rack-mounted homelab I run like a small production environment. It has an
-            OPNsense firewall, a Cisco managed switch with segmented VLANs, ZFS storage
-            on TrueNAS, and Proxmox for virtualization. Off-site and cold backups protect
-            the data, and everything is documented in a versioned master plan.
-          </p>
-          <ul class="tags">
-            <li class="tag">OPNsense</li>
-            <li class="tag">Cisco 2960X</li>
-            <li class="tag">VLANs</li>
-            <li class="tag">TrueNAS</li>
-            <li class="tag">ZFS</li>
-            <li class="tag">Proxmox</li>
-            <li class="tag">Tailscale</li>
-          </ul>
-          <a class="card-link" href="irongate.html">Read the case study
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-        <div class="feature-side" aria-label="IronGate at a glance">
-          <h4>At a glance</h4>
-          <ul class="spec">
-            <li><span>Firewall</span><span>OPNsense · Wyse 5070</span></li>
-            <li><span>Switching</span><span>Cisco Catalyst 2960X</span></li>
-            <li><span>Storage</span><span>TrueNAS · ZFS pools</span></li>
-            <li><span>Compute</span><span>Proxmox VE · LXC/VM</span></li>
-            <li><span>Remote</span><span>Tailscale · WoL</span></li>
-            <li><span>Power</span><span>CyberPower UPS</span></li>
-            <li><span>Docs</span><span>Master Plan Rev 3.2</span></li>
-          </ul>
-        </div>
-      </article>
-
       <div class="grid-2">
-        <article class="card reveal">
-          <div class="card-photos">
-            <img src="images/workstation-inside.jpg" loading="lazy" alt="Inside the workstation: an all-in-one liquid CPU cooler and two Gigabyte GeForce RTX graphics cards.">
-            <img src="images/workstation-fans.jpg" loading="lazy" alt="The same workstation with a fan bracket holding two Arctic fans over the graphics cards.">
-            <img src="images/workstation-front.jpg" loading="lazy" alt="The finished workstation: a black case with a wooden slat front panel.">
-          </div>
-          <div class="card-head">
-            <h3>Remote-Ready Workstation</h3>
-            <span class="badge badge-ok">Done</span>
-          </div>
-          <p>Set up my Fedora workstation so I can power it on and work from anywhere.
-            I send Wake-on-LAN from the firewall over Tailscale, unlock the encrypted
-            disk remotely, and connect over remote desktop.</p>
-          <ul class="tags">
-            <li class="tag">Fedora</li>
-            <li class="tag">LUKS</li>
-            <li class="tag">Wake-on-LAN</li>
-          </ul>
-          <p class="card-note">Pictured: the workstation inside, with its GPU fan bracket, and finished.</p>
+        <article class="card">
+          <h3>About</h3>
+          <p>Five years of safety-critical field work, then IT. How I got here and what I do now.</p>
+          <a class="card-link" href="about.html">About me <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-
-        <article class="card reveal">
-          <div class="card-photos card-photos-1">
-            <img src="images/blackbird-fetch.png" width="459" height="262" loading="lazy"
-              alt="A terminal system-info readout for BlackBird Linux: a pixel-art jet logo beside the OS, kernel, CPU, memory, and disk details.">
-          </div>
-          <div class="card-head">
-            <h3>BlackBird Linux</h3>
-            <span class="badge badge-warn">In progress</span>
-          </div>
-          <p>An opinionated Fedora-based OS for my lab endpoints, with separate
-            red-team, blue-team, and purple-team security editions.</p>
-          <ul class="tags">
-            <li class="tag">Fedora</li>
-            <li class="tag">Security tooling</li>
-          </ul>
-          <p class="card-note">Pictured: the BlackBird Linux system-info screen.</p>
+        <article class="card">
+          <h3>Projects</h3>
+          <p>A rack-mounted homelab, a remote-ready workstation, a custom Linux build, and more.</p>
+          <a class="card-link" href="projects.html">See the projects <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-
-        <article class="card reveal">
-          <div class="card-head">
-            <h3>PC Building Workshop</h3>
-            <span class="badge badge-info">Planning</span>
-          </div>
-          <p>A hands-on PC building class series I'm proposing to my local hackerspace.
-            Each class ends with a group build that's raffled off.</p>
-          <ul class="tags">
-            <li class="tag">Teaching</li>
-            <li class="tag">Community</li>
-          </ul>
+        <article class="card">
+          <h3>Certifications</h3>
+          <p>CompTIA A+, four Dell Service Provider authorizations, and Network+ in progress.</p>
+          <a class="card-link" href="certifications.html">See the credentials <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-
-        <article class="card reveal">
-          <div class="card-head">
-            <h3>Lavender Lifeline Archive</h3>
-            <span class="badge badge-ok">Live</span>
-          </div>
-          <p>An independent digital archive I built and run. It preserves trans health
-            and HIV/AIDS research so the communities that rely on it can always reach it.</p>
-          <ul class="tags">
-            <li class="tag">Digital archive</li>
-            <li class="tag">Community</li>
-          </ul>
-          <a class="card-link" href="https://lavenderlifelinearchive.org/index.html" target="_blank" rel="noopener">Visit the archive
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
+        <article class="card">
+          <h3>Services</h3>
+          <p>Freelance repair, custom builds, home servers, and networks in the Pittsburgh area.</p>
+          <a class="card-link" href="services.html">See the services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ================= CERTIFICATIONS ================= -->
-  <section id="certifications">
+  <!-- ================= CALL TO ACTION ================= -->
+  <section class="cta no-print">
     <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Certifications</p>
-        <h2>Credentials &amp; learning path</h2>
-        <p>Verified credentials, and where I'm headed next.</p>
-      </div>
-
-      <article class="card cert-earned reveal">
-        <div class="cert-seal" aria-hidden="true">A+</div>
-        <div>
-          <div class="card-head">
-            <h3>CompTIA A+</h3>
-            <span class="badge badge-ok">Certified</span>
-          </div>
-          <p>Core 1 and Core 2: hardware, networking, operating systems, security, and
-            troubleshooting. <strong>Certified February 2026.</strong></p>
-          <a class="btn btn-ghost btn-sm" href="https://www.credly.com/badges/1be2a90d-982c-4244-9e49-1d41890a3b37" target="_blank" rel="noopener">
-            Verify on Credly
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-        </div>
-      </article>
-
-      <h3 class="sub-head reveal">Dell Service Provider (DSP) authorizations</h3>
-      <div class="grid-2 roadmap">
-        <article class="card reveal">
-          <div class="card-head"><h3>DSP Client Foundations 2025</h3><span class="badge badge-ok">Completed 2026</span></div>
-          <p>Authorized to service Dell client laptops and desktops.</p>
-        </article>
-        <article class="card reveal">
-          <div class="card-head"><h3>DSP Client Advanced 2026</h3><span class="badge badge-ok">Completed 2026</span></div>
-          <p>Advanced diagnostics and repair on Dell client systems.</p>
-        </article>
-        <article class="card reveal">
-          <div class="card-head"><h3>DSP Client Precision Rack 2024 V3</h3><span class="badge badge-ok">Completed 2026</span></div>
-          <p>Authorized to service Dell Precision rack workstations.</p>
-        </article>
-        <article class="card reveal">
-          <div class="card-head"><h3>DSP Foundations V8</h3><span class="badge badge-ok">Completed 2026</span></div>
-          <p>Security &amp; privacy, health &amp; safety, ESD, and service expectations &amp; tools.</p>
-        </article>
-      </div>
-
-      <h3 class="sub-head reveal">In progress &amp; planned</h3>
-      <div class="grid-2 roadmap">
-        <article class="card reveal">
-          <div class="card-head"><h3>CompTIA Network+ (N10-009)</h3><span class="badge badge-warn">In progress</span></div>
-          <p>Network infrastructure, operations, security, and troubleshooting.</p>
-        </article>
-        <article class="card reveal">
-          <div class="card-head"><h3>Dell DSP Security &amp; Privacy · Wyse Thin Client</h3><span class="badge badge-warn">In progress</span></div>
-          <p>DSP Security &amp; Privacy Foundation 2026 and Wyse Thin Client 2023 V5.</p>
-        </article>
-        <article class="card reveal">
-          <div class="card-head"><h3>CompTIA Security+</h3><span class="badge badge-info">Planned</span></div>
-          <p>Security fundamentals, threats, and incident response.</p>
-        </article>
-        <article class="card reveal">
-          <div class="card-head"><h3>Server+ · Red Hat RHCSA</h3><span class="badge badge-info">Planned</span></div>
-          <p>Server hardware and hands-on Linux administration.</p>
-        </article>
-      </div>
-
-      <h3 class="sub-head reveal">Field &amp; incident command</h3>
-      <div class="grid-2 roadmap">
-        <article class="card reveal">
-          <h3>Wildland Fire (NWCG) &amp; FEMA ICS</h3>
-          <p>NWCG S-130, S-190, S-212, S-290, L-180. FEMA IS-100C, IS-200, IS-700B, IS-800.</p>
-        </article>
-        <article class="card reveal">
-          <h3>AmeriCorps Certificate</h3>
-          <p>900 hours of national service.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= SERVICES ================= -->
-  <section class="band" id="services">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Services</p>
-        <h2>How I can help</h2>
-        <p>Freelance work for individuals and small offices in the Pittsburgh area.</p>
-      </div>
-
-      <div class="grid-3">
-        <article class="card reveal">
-          <div class="card-photos card-photos-1">
-            <img src="images/optiplex-repair.jpg" width="1200" height="675" loading="lazy"
-              alt="An open Dell OptiPlex desktop mid-repair: the motherboard, CPU cooler, memory, and power supply cabling.">
-          </div>
-          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-          <h3>Repair &amp; Diagnostics</h3>
-          <ul class="service-list">
-            <li>Hardware fault diagnosis</li>
-            <li>Part replacement and upgrades</li>
-            <li>Slow, crashing, or no-boot systems</li>
-          </ul>
-          <p class="card-note">Pictured: a repair on an old Dell OptiPlex.</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-photos card-photos-2">
-            <img src="images/pc-build-father.jpg" loading="lazy" alt="A finished custom PC in a black mesh case with a wooden slat front panel, sitting on a table.">
-            <img src="images/pc-build-brother.jpg" loading="lazy" alt="Inside a custom gaming PC: two Thermalright tower coolers, a Gigabyte Radeon graphics card, and RGB-lit fans.">
-          </div>
-          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
-          <h3>Custom PC Builds</h3>
-          <ul class="service-list">
-            <li>Parts planning to fit your budget</li>
-            <li>Assembly, cable management, testing</li>
-            <li>Gaming, workstation, or home server</li>
-          </ul>
-          <p class="card-note">Pictured: PCs I built for my father and my brother.</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-photos card-photos-1">
-            <img src="images/rack-server.jpg" width="1200" height="675" loading="lazy"
-              alt="Close-up of a rack server's front panel with numbered hot-swap drive caddies.">
-          </div>
-          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div>
-          <h3>Home Servers</h3>
-          <ul class="service-list">
-            <li>Media servers (Jellyfin)</li>
-            <li>Photo backup (Immich)</li>
-            <li>Proxmox virtualization</li>
-          </ul>
-          <p class="card-note">Pictured: a rack server I worked on, with hot-swap drive bays.</p>
-        </article>
-
-        <article class="card reveal">
-          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg></div>
-          <h3>Home &amp; Small-Office Networks</h3>
-          <ul class="service-list">
-            <li>Router, firewall, and Wi-Fi setup</li>
-            <li>Separate networks for guests and devices</li>
-            <li>Secure remote access</li>
-          </ul>
-        </article>
-
-        <article class="card reveal">
-          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></div>
-          <h3>Storage &amp; Backups</h3>
-          <ul class="service-list">
-            <li>NAS setup for files and photos</li>
-            <li>Automated, encrypted backups</li>
-            <li>Off-site backup planning</li>
-          </ul>
-        </article>
-
-        <article class="card reveal">
-          <div class="service-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-          <h3>OS Setup &amp; Migration</h3>
-          <ul class="service-list">
-            <li>Windows and Linux installs, dual-boot</li>
-            <li>Moving data to a new machine</li>
-            <li>Cleanup and malware removal</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact-panel reveal">
-        <div>
-          <p class="eyebrow">Contact</p>
-          <h2>Let's talk</h2>
-          <p>
-            I'm open to conversations about field service, deskside support, and data
-            center technician roles, and I take freelance repair and setup work in the
-            Pittsburgh area.
-            Email is the best way to reach me.
-          </p>
-          <a class="btn btn-primary" href="mailto:rileyhinkson@gmail.com">rileyhinkson@gmail.com</a>
-        </div>
-        <ul class="contact-links">
-          <li>
-            <a href="mailto:rileyhinkson@gmail.com">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-              <span>Email<small>rileyhinkson@gmail.com</small></span>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/rileyhinkson" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              <span>GitHub<small>github.com/rileyhinkson</small></span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/riley-hinkson-92a75a22a/" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.55h.05c.53-1 1.83-1.85 3.75-1.85 4 0 4.9 2.5 4.9 5.9V21h-4v-5c0-1.3-.03-2.95-1.85-2.95S14 14.4 14 15.9V21H9.5V9.75Z"/></svg>
-              <span>LinkedIn<small>linkedin.com/in/riley-hinkson</small></span>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.credly.com/badges/1be2a90d-982c-4244-9e49-1d41890a3b37" target="_blank" rel="noopener">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 13.4 7 22l5-3 5 3-1.2-8.6"/></svg>
-              <span>Credly<small>Verified certifications</small></span>
-            </a>
-          </li>
-          <li>
-            <span class="row">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Location<small>Pittsburgh, PA · on-site or remote</small></span>
-            </span>
-          </li>
-        </ul>
-      </div>
+      <h2>Let's talk</h2>
+      <p>Open to field service, deskside support, and data center technician roles, plus freelance repair and setup work around Pittsburgh.</p>
+      <a class="btn btn-white btn-lg" href="contact.html">Get in touch</a>
     </div>
   </section>
 
@@ -548,12 +143,10 @@
       <a href="https://github.com/rileyhinkson" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/riley-hinkson-92a75a22a/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.credly.com/badges/1be2a90d-982c-4244-9e49-1d41890a3b37" target="_blank" rel="noopener">Credly</a>
-      <a href="resume.html">Resume</a>
-      <a href="#top">Back to top</a>
     </nav>
   </div>
 </footer>
 
-<script src="js/main.js?v=17"></script>
+<script src="js/main.js?v=18"></script>
 </body>
 </html>

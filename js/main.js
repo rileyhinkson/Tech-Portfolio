@@ -8,7 +8,7 @@ document.documentElement.classList.remove('no-js');
 const root = document.documentElement;
 const themeBtn = document.querySelector('.theme-toggle');
 const themeMeta = document.querySelector('meta[name="theme-color"]');
-const THEME_BAR = { dark: '#0a0a0a', light: '#f6f3ee' };   // matches --bg in style.css
+const THEME_BAR = { dark: '#ffffff', light: '#0a0a0a' };   // matches --header-bg in style.css
 
 const applyTheme = (theme) => {
   root.setAttribute('data-theme', theme);
@@ -65,6 +65,39 @@ if (toggle && links) {
       toggle.focus();
     }
   });
+}
+
+// ---------- Case study tabs ----------
+// Each tab link points at a section. Show one section at a time instead of a long scroll.
+const tabsBar = document.querySelector('.tabs-bar');
+const tabLinks = Array.from(document.querySelectorAll('.tabs a'));
+const tabPanels = tabLinks.map((a) => document.getElementById(a.hash.slice(1)));
+
+if (tabsBar && tabPanels.length && tabPanels.every(Boolean)) {
+  const showTab = (id) => {
+    const active = Math.max(0, tabPanels.findIndex((p) => p.id === id));
+    tabPanels.forEach((p, i) => { p.hidden = i !== active; });
+    tabLinks.forEach((a, i) => {
+      if (i === active) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    tabLinks[active].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+
+  tabLinks.forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      showTab(a.hash.slice(1));
+      history.replaceState(null, '', a.hash);
+      // If the reader was partway down a section, bring the new one to the top
+      const header = document.querySelector('.site-header');
+      const panelTop = tabPanels.find((p) => !p.hidden).getBoundingClientRect().top + window.scrollY
+        - tabsBar.offsetHeight - (header ? header.offsetHeight : 0);
+      if (window.scrollY > panelTop) window.scrollTo(0, panelTop);
+    });
+  });
+  window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+  showTab(location.hash.slice(1));
 }
 
 // ---------- Fade sections in as they scroll into view ----------

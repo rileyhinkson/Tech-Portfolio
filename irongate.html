@@ -3,22 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#ffffff">
   <title>Project IronGate — Homelab Case Study · Riley Hinkson</title>
   <meta name="description" content="Project IronGate: Riley Hinkson's rack-mounted homelab with OPNsense, Cisco VLANs, TrueNAS ZFS storage, Proxmox virtualization, and a layered backup strategy.">
   <meta name="author" content="Riley Hinkson">
 
+  <!-- Link previews (LinkedIn, email, Slack) -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Project IronGate — Homelab Case Study">
   <meta property="og:description" content="A homelab run like a small production environment: segmented network, ZFS storage, virtualization, and real documentation.">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=17">
-  <script src="js/theme.js?v=17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=18">
+  <script src="js/theme.js?v=18"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
+<!-- ================= HEADER ================= -->
 <header class="site-header">
   <nav class="nav container" aria-label="Main">
     <a class="brand" href="index.html" aria-label="Riley Hinkson, home">
@@ -33,12 +38,13 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#projects" aria-current="page">Projects</a></li>
-      <li><a href="index.html#certifications">Certifications</a></li>
-      <li><a href="index.html#services">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="irongate.html" aria-current="page">Case Study</a></li>
+      <li><a href="certifications.html">Certifications</a></li>
+      <li><a href="services.html">Services</a></li>
       <li><a href="resume.html">Resume</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -48,10 +54,6 @@
   <!-- ================= INTRO ================= -->
   <section class="page-hero">
     <div class="container">
-      <a class="back-link" href="index.html#projects">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
-        All projects
-      </a>
       <p class="eyebrow">Case study · Homelab</p>
       <h1>Project IronGate</h1>
       <p class="lead">
@@ -69,36 +71,24 @@
     </div>
   </section>
 
-  <!-- ================= PHOTOS ================= -->
-  <section class="rack-photos-section">
-    <div class="container reveal">
-      <div class="rack-photos">
-        <figure>
-          <img src="images/rack-full.jpg" width="518" height="921" loading="lazy"
-            alt="The full IronGate rack with a monitor and keyboard on top and network and server gear inside.">
-          <figcaption>The current rack, with the admin monitor and keyboard on top.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/rack-closeup.jpg" width="1637" height="921" loading="lazy"
-            alt="Cat6A patch panel above the Cisco Catalyst 2960X, short patch cables between them, and a front I/O panel with HDMI and USB keystones below.">
-          <figcaption>Patch panel, Cisco 2960X, and the front I/O panel for keyboard, mouse, and HDMI testing.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/custom-pc.jpg" width="518" height="921" loading="lazy"
-            alt="A custom-built water-cooled PC with two graphics cards, sitting on top of the rack.">
-          <figcaption>A water-cooled PC I custom built, with two GPUs.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+  <!-- ================= TABS ================= -->
+  <div class="tabs-bar">
+    <nav class="tabs container" aria-label="Case study sections">
+      <a href="#overview">Overview</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#storage">Storage</a>
+      <a href="#operations">Operations</a>
+      <a href="#field-notes">Field notes</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+  </div>
 
-  <!-- ================= GOALS ================= -->
-  <section>
-    <div class="container reveal">
-      <div class="with-photo">
-      <div class="prose">
-      <p class="eyebrow">Why</p>
-      <h2>The goal</h2>
+  <!-- ================= OVERVIEW ================= -->
+  <section class="tab-panel" id="overview">
+    <div class="container">
+      <div class="split">
+        <div class="prose">
+          <h2>The goal</h2>
       <p>
         I wanted real practice with the systems I'd find in a server room, and to treat
         that practice like a job. Every change gets planned, documented, and tested.
@@ -110,51 +100,60 @@
         <li><strong>Run it like production:</strong> UPS power, monitoring, backups, and a written plan.</li>
         <li><strong>Grow on purpose:</strong> a standing rule that if it doesn't fit in the rack, it doesn't stay.</li>
       </ul>
+        </div>
+        <figure class="photo">
+          <div class="frame">
+            <img src="images/rack-closeup.jpg" width="1637" height="921"
+              alt="Cat6A patch panel above the Cisco Catalyst 2960X, short patch cables between them, and a front I/O panel with HDMI and USB keystones below.">
+          </div>
+          <figcaption>Patch panel, Cisco 2960X, and the front I/O panel for keyboard, mouse, and HDMI testing.</figcaption>
+        </figure>
       </div>
-      <figure class="photo photo-tall">
-        <img src="images/rack-origin.jpg" width="518" height="921" loading="lazy"
-          alt="An early version of the lab: a patch panel, a Cisco switch, and two tower PCs on a Kenwood audio shelf, with a glass-sided PC on top.">
-        <figcaption>Where it started: the first version of the lab, built on a Kenwood audio shelf.</figcaption>
+      <figure class="photo">
+        <div class="frame">
+          <img src="images/rack-origin.jpg" width="518" height="921" loading="lazy"
+            alt="An early version of the lab: a patch panel, a Cisco switch, and two tower PCs on a Kenwood audio shelf, with a glass-sided PC on top.">
+          <img src="images/cabling-before.jpg" width="518" height="921" loading="lazy"
+            alt="Before cable management: a switch on the Kenwood shelf with loose cables hanging across it and the PCs below.">
+          <img src="images/cabling-after.jpg" width="518" height="921" loading="lazy"
+            alt="After cable management: the same shelf with a patch panel and short, evenly looped patch cables into the switch.">
+          <img src="images/rack-full.jpg" width="518" height="921" loading="lazy"
+            alt="The full IronGate rack with a monitor and keyboard on top and network and server gear inside.">
+        </div>
+        <figcaption>From shelf to rack: where the lab started on a Kenwood audio shelf, before and after cable management, and the current rack with the admin monitor and keyboard on top.</figcaption>
       </figure>
-      </div>
     </div>
   </section>
 
   <!-- ================= ARCHITECTURE ================= -->
-  <section class="band">
-    <div class="container reveal">
-      <div class="with-photo">
-      <div class="prose">
-        <p class="eyebrow">Architecture</p>
-        <h2>How it fits together</h2>
+  <section class="tab-panel" id="architecture">
+    <div class="container">
+      <div class="split">
+        <div class="prose">
+          <h2>How it fits together</h2>
         <p>
           Storage and services run on separate machines, so I can rebuild or upgrade one
           without taking down the other. All traffic passes through a dedicated OPNsense
           firewall, and the Cisco switch keeps each group of devices on its own VLAN.
         </p>
+        </div>
+        <div class="diagram" role="img" aria-label="Network diagram: internet to OPNsense firewall to Cisco switch, which connects VLANs for management, servers, storage, trusted clients, and wireless. Tailscale provides remote access.">
+          <div class="node">Internet · ISP modem</div>
+          <div class="link"></div>
+          <div class="node node-main"><b>OPNsense · Wyse 5070</b>firewall · DNS filtering · Wake-on-LAN · Tailscale</div>
+          <div class="link"></div>
+          <div class="link-label">802.1Q trunk</div>
+          <div class="link"></div>
+          <div class="node node-main"><b>Cisco Catalyst 2960X</b>managed switching · VLAN segmentation</div>
+          <div class="link"></div>
+          <div class="vlans">
+            <div class="node"><b>Mgmt</b>admin</div>
+            <div class="node"><b>Servers</b>Proxmox VE</div>
+            <div class="node"><b>Storage</b>TrueNAS</div>
+            <div class="node"><b>Clients</b>wired · Wi-Fi</div>
+          </div>
+        </div>
       </div>
-      <figure class="photo photo-tall">
-        <img src="images/proxmox-server.jpg" width="518" height="921" loading="lazy"
-          alt="Inside a desktop server: a large tower air cooler, four memory sticks, two graphics cards, and a Corsair RM750 power supply.">
-        <figcaption>One of the first desktop servers I built for Proxmox.</figcaption>
-      </figure>
-      </div>
-
-<div class="diagram" role="img" aria-label="Network diagram: internet to OPNsense firewall to Cisco switch, which connects VLANs for management, servers, storage, trusted clients, and wireless. Tailscale provides remote access.">  Internet ── ISP modem
-                 │
-          ┌──────┴───────┐
-          │   OPNsense   │  firewall · DNS filtering · Wake-on-LAN
-          │  (Wyse 5070) │  Tailscale for secure remote access
-          └──────┬───────┘
-                 │ 802.1Q trunk
-       ┌─────────┴────────────┐
-       │ Cisco Catalyst 2960X │  managed switching · VLAN segmentation
-       └─┬──────┬──────┬────┬─┘
-         │      │      │    │
-     Mgmt   Servers Storage  Clients / Wi-Fi
-              │      │
-        Proxmox VE  TrueNAS (ZFS)
-        LXC · VMs   SMB shares · app data</div>
 
       <div class="table-wrap">
         <table class="fleet">
@@ -172,26 +171,30 @@
           </tbody>
         </table>
       </div>
+
+      <figure class="photo">
+        <div class="frame">
+          <img src="images/proxmox-server.jpg" width="518" height="921" loading="lazy"
+            alt="Inside a desktop server: a large tower air cooler, four memory sticks, two graphics cards, and a Corsair RM750 power supply.">
+          <img src="images/disc-ripper.jpg" width="675" height="1200" loading="lazy"
+            alt="The front of a Cooler Master tower with four stacked optical drives: an LG Blu-ray drive, a second Blu-ray drive, and two DVD drives.">
+          <img src="images/custom-pc.jpg" width="518" height="921" loading="lazy"
+            alt="A custom-built water-cooled PC with two graphics cards, sitting on top of the rack.">
+        </div>
+        <figcaption>Machines I built: one of my first desktop servers for Proxmox, a disc-ripping tower with four Blu-ray and DVD drives, and a water-cooled PC with two GPUs.</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- ================= STORAGE ================= -->
-  <section>
-    <div class="container reveal">
-      <div class="with-photo">
+  <section class="tab-panel" id="storage">
+    <div class="container">
       <div class="prose">
-        <p class="eyebrow">Storage</p>
         <h2>Tiered ZFS pools and layered backups</h2>
         <p>
           Each pool is named after a planet and has one job, so each one can use the
           speed, redundancy, and encryption that fits that job.
         </p>
-      </div>
-      <figure class="photo photo-tall">
-        <img src="images/disc-ripper.jpg" width="675" height="1200" loading="lazy"
-          alt="The front of a Cooler Master tower with four stacked optical drives: an LG Blu-ray drive, a second Blu-ray drive, and two DVD drives.">
-        <figcaption>My custom disc-ripping machine: four Blu-ray and DVD drives in one tower.</figcaption>
-      </figure>
       </div>
 
       <div class="grid-2">
@@ -223,10 +226,11 @@
   </section>
 
   <!-- ================= OPERATIONS ================= -->
-  <section class="band">
-    <div class="container prose reveal">
-      <p class="eyebrow">Operations</p>
-      <h2>Running it day to day</h2>
+  <section class="tab-panel" id="operations">
+    <div class="container">
+      <div class="split">
+        <div class="prose">
+          <h2>Running it day to day</h2>
       <ul>
         <li><strong>Services:</strong> Jellyfin for media, Immich for photo backup, and Grafana for monitoring, running as Proxmox containers. Family and friends stream from Jellyfin.</li>
         <li><strong>DNS filtering:</strong> ads, trackers, and scam domains are blocked by blocklists built into the firewall's Unbound resolver, so there's no separate Pi-hole to maintain.</li>
@@ -234,28 +238,22 @@
         <li><strong>Physical layer:</strong> patch panels with keystone jacks, a front I/O panel for keyboard, mouse, and HDMI testing, and a CyberPower UPS behind the rack.</li>
         <li><strong>Hardware standards:</strong> DDR4 minimum for new systems, x86-64 only for production, and planned purchases instead of piles of salvaged machines.</li>
       </ul>
-      <figure class="photo">
-        <div class="photo-pair">
-          <img src="images/cabling-before.jpg" width="518" height="921" loading="lazy"
-            alt="Before cable management: a switch on the Kenwood shelf with loose cables hanging across it and the PCs below.">
-          <img src="images/cabling-after.jpg" width="518" height="921" loading="lazy"
-            alt="After cable management: the same shelf with a patch panel and short, evenly looped patch cables into the switch.">
         </div>
-        <figcaption>Before and after cable management, back when the lab was still on the Kenwood shelf.</figcaption>
-      </figure>
-      <figure class="photo">
-        <img src="images/patch-panel.jpg" width="1637" height="921" loading="lazy"
-          alt="Close-up of the Cisco Catalyst 2960X between two patch panels, with short black patch cables running from the switch ports up and down to the panels.">
-        <figcaption>Learning to do patching and cable management properly: short patch runs from the Cisco 2960X to the panels above and below it.</figcaption>
-      </figure>
+        <figure class="photo">
+          <div class="frame">
+            <img src="images/patch-panel.jpg" width="1637" height="921" loading="lazy"
+              alt="Close-up of the Cisco Catalyst 2960X between two patch panels, with short black patch cables running from the switch ports up and down to the panels.">
+          </div>
+          <figcaption>Learning to do patching and cable management properly: short patch runs from the Cisco 2960X to the panels above and below it.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- ================= FIELD NOTES ================= -->
-  <section>
-    <div class="container reveal">
+  <section class="tab-panel" id="field-notes">
+    <div class="container">
       <div class="prose">
-        <p class="eyebrow">Field notes</p>
         <h2>Problems I've solved</h2>
         <p>The lab is useful because things break. Here are a few problems and how I fixed them.</p>
       </div>
@@ -294,26 +292,33 @@
     </div>
   </section>
 
-  <!-- ================= NEXT ================= -->
-  <section>
-    <div class="container prose reveal">
-      <p class="eyebrow">Roadmap</p>
-      <h2>What's next</h2>
+  <!-- ================= ROADMAP ================= -->
+  <section class="tab-panel" id="roadmap">
+    <div class="container">
+      <div class="prose">
+        <h2>What's next</h2>
       <ul>
         <li>Move the NAS to a rackmount build with ECC memory and hot-swap bays.</li>
         <li>Build an isolated Windows Server / Active Directory lab.</li>
         <li>Set up an always-on off-site backup node over Tailscale.</li>
         <li>Finish the VLAN rework and a DIY Wi-Fi access point.</li>
       </ul>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="index.html#contact">Get in touch</a>
-        <a class="btn btn-ghost" href="index.html#projects">Back to projects</a>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= CALL TO ACTION ================= -->
+  <section class="cta no-print">
+    <div class="container">
+      <h2>Let's talk</h2>
+      <p>Open to field service, deskside support, and data center technician roles, plus freelance repair and setup work around Pittsburgh.</p>
+      <a class="btn btn-white btn-lg" href="contact.html">Get in touch</a>
     </div>
   </section>
 
 </main>
 
+<!-- ================= FOOTER ================= -->
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>© <span id="year">2026</span> Riley Hinkson · Pittsburgh, PA</span>
@@ -322,12 +327,10 @@
       <a href="https://github.com/rileyhinkson" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/riley-hinkson-92a75a22a/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.credly.com/badges/1be2a90d-982c-4244-9e49-1d41890a3b37" target="_blank" rel="noopener">Credly</a>
-      <a href="resume.html">Resume</a>
-      <a href="index.html">Home</a>
     </nav>
   </div>
 </footer>
 
-<script src="js/main.js?v=17"></script>
+<script src="js/main.js?v=18"></script>
 </body>
 </html>
