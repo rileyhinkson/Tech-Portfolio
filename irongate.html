@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=18">
-  <script src="js/theme.js?v=18"></script>
+  <link rel="stylesheet" href="css/style.css?v=19">
+  <script src="js/theme.js?v=19"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -86,7 +86,7 @@
   <!-- ================= OVERVIEW ================= -->
   <section class="tab-panel" id="overview">
     <div class="container">
-      <div class="split">
+      <div class="split split-center">
         <div class="prose">
           <h2>The goal</h2>
       <p>
@@ -128,15 +128,16 @@
   <!-- ================= ARCHITECTURE ================= -->
   <section class="tab-panel" id="architecture">
     <div class="container">
-      <div class="split">
-        <div class="prose">
-          <h2>How it fits together</h2>
+      <div class="prose">
+        <h2>How it fits together</h2>
         <p>
           Storage and services run on separate machines, so I can rebuild or upgrade one
           without taking down the other. All traffic passes through a dedicated OPNsense
           firewall, and the Cisco switch keeps each group of devices on its own VLAN.
         </p>
-        </div>
+      </div>
+
+      <div class="split split-center">
         <div class="diagram" role="img" aria-label="Network diagram: internet to OPNsense firewall to Cisco switch, which connects VLANs for management, servers, storage, trusted clients, and wireless. Tailscale provides remote access.">
           <div class="node">Internet · ISP modem</div>
           <div class="link"></div>
@@ -150,9 +151,20 @@
             <div class="node"><b>Mgmt</b>admin</div>
             <div class="node"><b>Servers</b>Proxmox VE</div>
             <div class="node"><b>Storage</b>TrueNAS</div>
-            <div class="node"><b>Clients</b>wired · Wi-Fi</div>
+            <div class="node"><b>Clients</b>LAN · Wi-Fi</div>
           </div>
         </div>
+        <figure class="photo">
+          <div class="frame">
+            <img src="images/proxmox-server.jpg" width="518" height="921" loading="lazy"
+              alt="Inside a desktop server: a large tower air cooler, four memory sticks, two graphics cards, and a Corsair RM750 power supply.">
+            <img src="images/disc-ripper.jpg" width="675" height="1200" loading="lazy"
+              alt="The front of a Cooler Master tower with four stacked optical drives: an LG Blu-ray drive, a second Blu-ray drive, and two DVD drives.">
+            <img src="images/custom-pc.jpg" width="518" height="921" loading="lazy"
+              alt="A custom-built water-cooled PC with two graphics cards, sitting on top of the rack.">
+          </div>
+          <figcaption>Machines I built: one of my first desktop servers for Proxmox, a disc-ripping tower with four Blu-ray and DVD drives, and a water-cooled PC with two GPUs.</figcaption>
+        </figure>
       </div>
 
       <div class="table-wrap">
@@ -171,18 +183,6 @@
           </tbody>
         </table>
       </div>
-
-      <figure class="photo">
-        <div class="frame">
-          <img src="images/proxmox-server.jpg" width="518" height="921" loading="lazy"
-            alt="Inside a desktop server: a large tower air cooler, four memory sticks, two graphics cards, and a Corsair RM750 power supply.">
-          <img src="images/disc-ripper.jpg" width="675" height="1200" loading="lazy"
-            alt="The front of a Cooler Master tower with four stacked optical drives: an LG Blu-ray drive, a second Blu-ray drive, and two DVD drives.">
-          <img src="images/custom-pc.jpg" width="518" height="921" loading="lazy"
-            alt="A custom-built water-cooled PC with two graphics cards, sitting on top of the rack.">
-        </div>
-        <figcaption>Machines I built: one of my first desktop servers for Proxmox, a disc-ripping tower with four Blu-ray and DVD drives, and a water-cooled PC with two GPUs.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -228,7 +228,7 @@
   <!-- ================= OPERATIONS ================= -->
   <section class="tab-panel" id="operations">
     <div class="container">
-      <div class="split">
+      <div class="split split-center">
         <div class="prose">
           <h2>Running it day to day</h2>
       <ul>
@@ -331,6 +331,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=18"></script>
+<script src="js/main.js?v=19"></script>
 </body>
 </html>

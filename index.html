@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=18">
-  <script src="js/theme.js?v=18"></script>
+  <link rel="stylesheet" href="css/style.css?v=19">
+  <script src="js/theme.js?v=19"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -72,7 +72,7 @@
       <aside class="hero-card" aria-label="Quick facts">
         <div class="hero-card-head">
           <img class="avatar" src="images/riley.jpg" alt="Riley Hinkson" width="120" height="120">
-          <p><strong>Riley Hinkson</strong>IT Field Service Technician</p>
+          <p><strong><span class="status-dot" aria-hidden="true"></span>Open to work</strong>Field service, deskside &amp; data center roles</p>
         </div>
         <ul class="fact-list">
           <li>
@@ -87,38 +87,83 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
             <span>Pittsburgh, PA · on-site or remote</span>
           </li>
-          <li>
-            <span><span class="status-dot" aria-hidden="true"></span><strong>Open</strong> to field service, deskside &amp; data center roles</span>
-          </li>
         </ul>
       </aside>
     </div>
   </section>
 
-  <!-- ================= WHERE TO GO NEXT ================= -->
+  <!-- ================= FEATURED PROJECT ================= -->
+  <section class="band">
+    <div class="container split split-center">
+      <figure class="photo">
+        <div class="frame">
+          <img src="images/rack-closeup.jpg" width="1637" height="921" loading="lazy"
+            alt="Inside the IronGate rack: a Cat6A patch panel above the Cisco Catalyst 2960X switch, short patch cables between them, and a front I/O panel with HDMI and USB ports below.">
+        </div>
+      </figure>
+      <div>
+        <p class="eyebrow">Featured project</p>
+        <h2>Project IronGate</h2>
+        <p class="muted">
+          A rack-mounted homelab I run like a small production environment: an OPNsense
+          firewall, a Cisco managed switch with segmented VLANs, ZFS storage on TrueNAS,
+          and Proxmox for virtualization, all documented in a versioned master plan.
+        </p>
+        <ul class="tags">
+          <li class="tag">OPNsense</li>
+          <li class="tag">Cisco 2960X</li>
+          <li class="tag">VLANs</li>
+          <li class="tag">TrueNAS</li>
+          <li class="tag">Proxmox</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="irongate.html">Read the case study</a>
+          <a class="btn btn-ghost" href="projects.html">All projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE PREVIEW ================= -->
   <section>
     <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Resume</p>
+        <h2>Experience at a glance</h2>
+      </div>
       <div class="grid-2">
         <article class="card">
-          <h3>About</h3>
-          <p>Five years of safety-critical field work, then IT. How I got here and what I do now.</p>
-          <a class="card-link" href="about.html">About me <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <h3 class="card-title">Experience</h3>
+          <ol class="timeline">
+            <li class="current">
+              <span class="when">Jul 2026 – Present</span>
+              <h3>IT Field Service Technician</h3>
+              <div class="org">Getronics · Dell contract · Pittsburgh, PA</div>
+            </li>
+            <li>
+              <span class="when">Apr 2025 – Oct 2025</span>
+              <h3>Repair Technician Assistant</h3>
+              <div class="org">Afford a PC · Pittsburgh, PA</div>
+            </li>
+            <li>
+              <span class="when">Aug 2024 – Feb 2025</span>
+              <h3>IT Consultant</h3>
+              <div class="org">Belle Capital · Remote</div>
+            </li>
+          </ol>
         </article>
         <article class="card">
-          <h3>Projects</h3>
-          <p>A rack-mounted homelab, a remote-ready workstation, a custom Linux build, and more.</p>
-          <a class="card-link" href="projects.html">See the projects <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <h3 class="card-title">Certifications</h3>
+          <ul class="cert-list">
+            <li><span><b>CompTIA A+</b><small>Core 1 and Core 2</small></span><span class="badge badge-ok">Certified</span></li>
+            <li><span><b>Dell Service Provider</b><small>Four client &amp; Precision authorizations</small></span><span class="badge badge-ok">Completed</span></li>
+            <li><span><b>CompTIA Network+</b><small>N10-009</small></span><span class="badge badge-warn">In progress</span></li>
+            <li><span><b>CompTIA Security+</b><small>Next on the list</small></span><span class="badge badge-info">Planned</span></li>
+          </ul>
         </article>
-        <article class="card">
-          <h3>Certifications</h3>
-          <p>CompTIA A+, four Dell Service Provider authorizations, and Network+ in progress.</p>
-          <a class="card-link" href="certifications.html">See the credentials <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="card">
-          <h3>Services</h3>
-          <p>Freelance repair, custom builds, home servers, and networks in the Pittsburgh area.</p>
-          <a class="card-link" href="services.html">See the services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
+      </div>
+      <div class="center-action">
+        <a class="btn btn-primary btn-lg" href="resume.html">View full resume</a>
       </div>
     </div>
   </section>
@@ -147,6 +192,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=18"></script>
+<script src="js/main.js?v=19"></script>
 </body>
 </html>

@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=18">
-  <script src="js/theme.js?v=18"></script>
+  <link rel="stylesheet" href="css/style.css?v=19">
+  <script src="js/theme.js?v=19"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -62,19 +62,11 @@
   <section>
     <div class="container">
       <article class="card feature">
-        <img class="feature-photo" src="images/rack-closeup.jpg" width="1637" height="921"
-          alt="Inside the IronGate rack: a Cat6A patch panel above the Cisco Catalyst 2960X switch, short patch cables between them, and a front I/O panel with HDMI and USB ports below.">
-        <div class="feature-side" aria-label="IronGate at a glance">
-          <h4>At a glance</h4>
-          <ul class="spec">
-            <li><span>Firewall</span><span>OPNsense · Wyse 5070</span></li>
-            <li><span>Switching</span><span>Cisco Catalyst 2960X</span></li>
-            <li><span>Storage</span><span>TrueNAS · ZFS pools</span></li>
-            <li><span>Compute</span><span>Proxmox VE · LXC/VM</span></li>
-            <li><span>Remote</span><span>Tailscale · WoL</span></li>
-            <li><span>Power</span><span>CyberPower UPS</span></li>
-            <li><span>Docs</span><span>Master Plan Rev 3.2</span></li>
-          </ul>
+        <div class="feature-photos">
+          <img src="images/rack-closeup.jpg" width="1637" height="921"
+            alt="Inside the IronGate rack: a Cat6A patch panel above the Cisco Catalyst 2960X switch, short patch cables between them, and a front I/O panel with HDMI and USB ports below.">
+          <img src="images/patch-panel.jpg" width="1637" height="921"
+            alt="Close-up of the Cisco Catalyst 2960X between two patch panels, with short black patch cables running from the switch ports up and down to the panels.">
         </div>
         <div class="feature-body">
           <div class="card-head">
@@ -99,6 +91,18 @@
           <a class="card-link" href="irongate.html">Read the case study
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
+        </div>
+        <div class="feature-side" aria-label="IronGate at a glance">
+          <h4>At a glance</h4>
+          <ul class="spec">
+            <li><span>Firewall</span><span>OPNsense · Wyse 5070</span></li>
+            <li><span>Switching</span><span>Cisco Catalyst 2960X</span></li>
+            <li><span>Storage</span><span>TrueNAS · ZFS pools</span></li>
+            <li><span>Compute</span><span>Proxmox VE · LXC/VM</span></li>
+            <li><span>Remote</span><span>Tailscale · WoL</span></li>
+            <li><span>Power</span><span>CyberPower UPS</span></li>
+            <li><span>Docs</span><span>Master Plan Rev 3.2</span></li>
+          </ul>
         </div>
       </article>
 
@@ -198,6 +202,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=18"></script>
+<script src="js/main.js?v=19"></script>
 </body>
 </html>

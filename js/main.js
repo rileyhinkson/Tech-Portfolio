@@ -68,12 +68,15 @@ if (toggle && links) {
 }
 
 // ---------- Case study tabs ----------
-// Each tab link points at a section. Show one section at a time instead of a long scroll.
+// Each tab link points at a section of the case study. Show one section at a time
+// instead of one long scroll. Without JavaScript every section shows and the tabs
+// work as ordinary jump links.
 const tabsBar = document.querySelector('.tabs-bar');
+const tabRow = document.querySelector('.tabs');
 const tabLinks = Array.from(document.querySelectorAll('.tabs a'));
 const tabPanels = tabLinks.map((a) => document.getElementById(a.hash.slice(1)));
 
-if (tabsBar && tabPanels.length && tabPanels.every(Boolean)) {
+if (tabsBar && tabRow && tabPanels.length && tabPanels.every(Boolean)) {
   const showTab = (id) => {
     const active = Math.max(0, tabPanels.findIndex((p) => p.id === id));
     tabPanels.forEach((p, i) => { p.hidden = i !== active; });
@@ -81,44 +84,31 @@ if (tabsBar && tabPanels.length && tabPanels.every(Boolean)) {
       if (i === active) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
-    tabLinks[active].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // On phones the tab row scrolls sideways: keep the active tab in view.
+    // Only the row scrolls, never the page.
+    const tab = tabLinks[active].getBoundingClientRect();
+    const row = tabRow.getBoundingClientRect();
+    if (tab.left < row.left || tab.right > row.right) tabRow.scrollLeft += tab.left - row.left - 16;
+    return tabPanels[active];
+  };
+
+  // If the reader had scrolled down into a section, bring the new one up under the tabs
+  const header = document.querySelector('.site-header');
+  const scrollToPanel = (panel) => {
+    const y = panel.getBoundingClientRect().top + window.scrollY
+      - tabsBar.offsetHeight - (header ? header.offsetHeight : 0);
+    if (window.scrollY > y) window.scrollTo(0, y);
   };
 
   tabLinks.forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      showTab(a.hash.slice(1));
+      scrollToPanel(showTab(a.hash.slice(1)));
       history.replaceState(null, '', a.hash);
-      // If the reader was partway down a section, bring the new one to the top
-      const header = document.querySelector('.site-header');
-      const panelTop = tabPanels.find((p) => !p.hidden).getBoundingClientRect().top + window.scrollY
-        - tabsBar.offsetHeight - (header ? header.offsetHeight : 0);
-      if (window.scrollY > panelTop) window.scrollTo(0, panelTop);
     });
   });
-  window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+  window.addEventListener('hashchange', () => scrollToPanel(showTab(location.hash.slice(1))));
   showTab(location.hash.slice(1));
-}
-
-// ---------- Fade sections in as they scroll into view ----------
-const revealEls = document.querySelectorAll('.reveal');
-
-if ('IntersectionObserver' in window) {
-  // No size threshold: tall blocks on a phone still reveal as soon as they enter the screen.
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { rootMargin: '0px 0px -8% 0px' }
-  );
-  revealEls.forEach((el) => io.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add('visible'));
 }
 
 // ---------- Keep the footer year current ----------

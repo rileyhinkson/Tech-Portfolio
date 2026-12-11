@@ -266,7 +266,10 @@ section { padding: var(--section) 0; }
 
 /* Even two-column layout; stacks on narrow screens */
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; align-items: start; }
+.split-center { align-items: center; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 2rem; } }
+
+.muted { color: var(--text-muted); }
 
 /* ---------- Page tops (home hero and inner-page hero) ---------- */
 
@@ -349,6 +352,15 @@ section { padding: var(--section) 0; }
 .card > :last-child { margin-bottom: 0; }
 .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem 1rem; flex-wrap: wrap; margin-bottom: 0.5rem; padding-right: 12px; }
 .card-head h3 { margin: 0; }
+.card-title { font-size: 1.15rem; margin-bottom: 1.25rem; }
+
+/* Name and status rows, e.g. certifications on the home page */
+.cert-list { list-style: none; margin: 0; padding: 0; }
+.cert-list li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; padding: 0.75rem 0; border-top: 1px solid var(--border); }
+.cert-list li:first-child { border-top: none; padding-top: 0; }
+.cert-list li:last-child { padding-bottom: 0; }
+.cert-list b { display: block; font-weight: 500; }
+.cert-list small { display: block; color: var(--text-muted); font-size: 0.88rem; }
 
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
@@ -372,15 +384,18 @@ section { padding: var(--section) 0; }
 
 .photo { margin: 0; }
 .photo figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.6rem; }
-.photo-wide { margin-top: 2rem; }
 
-/* Featured project: photo and spec list side by side, description below */
+/* Featured project: two 16:9 photos across the top, then description and spec list side by side */
 .feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; margin-bottom: var(--gap); }
 .feature::after { width: 30px; height: 30px; }
-.feature-photo { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.feature-side { background: var(--surface-2); padding: 1.5rem; font-family: var(--font-mono); font-size: 0.82rem; }
+.feature-photos {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px;
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+.feature-photos img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.feature-body { padding: 2rem; }
+.feature-side { background: var(--surface-2); padding: 2rem; font-family: var(--font-mono); font-size: 0.82rem; }
 .feature-side h4 { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
-.feature-body { grid-column: 1 / -1; padding: 2rem; border-top: 1px solid var(--border); }
 .feature-body h3 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 900; text-transform: uppercase; }
 .spec { list-style: none; margin: 0; padding: 0; }
 .spec li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; border-bottom: 1px dashed var(--border); }
@@ -389,9 +404,9 @@ section { padding: var(--section) 0; }
 .spec span:last-child { text-align: right; }
 @media (max-width: 860px) {
   .feature { grid-template-columns: 1fr; }
-  .feature-photo { height: auto; }
-  .feature-body { padding: 1.5rem; }
+  .feature-body, .feature-side { padding: 1.5rem; }
 }
+@media (max-width: 600px) { .feature-photos { grid-template-columns: 1fr; } }
 
 /* ---------- Badges ---------- */
 
@@ -568,13 +583,10 @@ table.fleet td:first-child { font-weight: 500; white-space: nowrap; color: var(-
   .job-head, .mini-jobs li { flex-direction: column; }
 }
 
-/* ---------- Reveal on scroll ---------- */
+/* ---------- Reduced motion ---------- */
 
-.reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.5s ease; }
-.reveal.visible, .no-js .reveal { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
   .nav-links a::after { transition: none; }
 }
 
@@ -593,10 +605,9 @@ table.fleet td:first-child { font-weight: 500; white-space: nowrap; color: var(-
   .card::after { display: none !important; }
   .tab-panel[hidden] { display: block; }
   h1 { font-size: 24pt; }
-  .frame, .card-photos, .feature-photo, .photo { display: none; }
+  .frame, .card-photos, .feature-photos, .photo { display: none; }
   .resume { display: block; padding: 0; }
   .card { border: none; padding: 0; }
   .job, .card { break-inside: avoid; }
-  .reveal { opacity: 1 !important; transform: none !important; }
   a { color: inherit; }
 }
